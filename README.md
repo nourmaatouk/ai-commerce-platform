@@ -353,13 +353,6 @@ eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
 spring.ai.ollama.chat.options.model=llama3.2
 ```
 
-## 📝 License
-
-This project is for educational purposes.
-
-## 👥 Authors
-
-- **Poly Team** - Initial development
 
 ---
 
