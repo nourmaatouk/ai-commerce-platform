@@ -1,0 +1,34 @@
+<div class="card">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+    <h3 style="margin:0;">Current Products</h3>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="btn-primary" (click)="goToAddProduct()" style="background: linear-gradient(135deg,#ff99c8,#ff6fa3);">+ Add Product</button>
+      <button class="btn-primary" (click)="goToStock()" style="background: linear-gradient(135deg,#ffd1e6,#ff99c8);">Stock List</button>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products">
+          <td>#{{p.id}}</td>
+          <td>{{p.nom}}</td>
+          <td>${{p.prix}}</td>
+          <td>{{p.description}}</td>
+          <td>
+            <button class="btn-sm btn-danger" (click)="deleteProduct(p)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

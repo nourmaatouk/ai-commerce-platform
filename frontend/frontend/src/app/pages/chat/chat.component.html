@@ -1,0 +1,30 @@
+<div class="chat-wrapper">
+    <div class="chat-container glass-panel">
+        <div class="header">
+            <h2>Assistant AI</h2>
+            <button class="btn-primary" (click)="goToProducts()" style="margin-left:12px;">Products</button>
+            <button class="btn-primary" (click)="goToStock()" style="margin-left:8px;">Stock</button>
+        </div>
+
+        <div class="messages-area" #scrollContainer>
+            <div *ngFor="let msg of messages" class="message-row" [class.user-row]="msg.isUser">
+                <div class="message-bubble" [class.user-bubble]="msg.isUser" [class.ai-bubble]="!msg.isUser">
+                    <div class="sender-name">{{ msg.isUser ? 'You' : 'Assistant' }}</div>
+                    <div class="message-content">{{ msg.text }}</div>
+                    <span *ngIf="!msg.isUser && msg === messages[messages.length-1] && isTyping" class="cursor">|</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" [(ngModel)]="userInput" (keyup.enter)="sendMessage()"
+                placeholder="Ask about products, stock..." [disabled]="isTyping">
+            <button class="btn-primary icon-btn" (click)="sendMessage()" [disabled]="isTyping || !userInput.trim()">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"
+                    fill="currentColor">
+                    <path d="M120-160v-640l760 320-760 320Zm80-120 474-200-474-200v140l240 60-240 60v140Z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>

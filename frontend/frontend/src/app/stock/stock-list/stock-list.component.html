@@ -1,0 +1,30 @@
+<div class="card">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+    <h3 style="margin:0;">Current Stocks</h3>
+    <button class="btn-primary" (click)="goToAddStock()" style="background: linear-gradient(135deg,#ff99c8,#ff6fa3);">+ Add Stock</button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Quantity</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of stocks">
+          <td>#{{s.id}}</td>
+          <td>{{s.productName}}</td>
+          <td>{{s.quantity}}</td>
+          
+          <td>
+            <button class="btn-sm btn-danger" (click)="deleteStock(s)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

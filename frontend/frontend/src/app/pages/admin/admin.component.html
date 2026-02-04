@@ -1,0 +1,16 @@
+<div class="admin-shell">
+  <nav class="admin-nav">
+    <div class="brand">Admin Panel</div>
+
+    <div class="nav-links">
+      <a routerLink="/add-product" routerLinkActive="active">Add Product</a>
+      <a routerLink="/products" routerLinkActive="active">Product List</a>
+      <a routerLink="/add-stock" routerLinkActive="active">Add Stock</a>
+      <a routerLink="/stock" routerLinkActive="active">Stock List</a>
+    </div>
+  </nav>
+
+  <main class="admin-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

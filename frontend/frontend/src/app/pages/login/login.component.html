@@ -1,0 +1,22 @@
+<div class="login-container">
+    <div class="decor-blob" aria-hidden="true"></div>
+    <div class="glass-panel login-card">
+        <h2>Welcome </h2>
+        <p class="subtitle">Sign in </p>
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" [(ngModel)]="username" placeholder="Enter username"
+                (keyup.enter)="login()">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" [(ngModel)]="password" placeholder="Enter password"
+                (keyup.enter)="login()">
+        </div>
+
+        <button class="btn-primary" (click)="login()">Sign In</button>
+        <!-- Add Product button removed (moved to products page) -->
+    </div>
+</div>
